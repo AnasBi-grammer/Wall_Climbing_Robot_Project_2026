@@ -94,7 +94,7 @@ const int DC_MAX_PWM = 255;          // duty cap. Lower it if the motors get mor
 const float DC_RAMP_UP_PER_STEP   = 12.0;   // slider units per 20 ms going up   (~600/s, 0 -> full in ~0.45 s)
 const float DC_RAMP_DOWN_PER_STEP = 25.0;   // slider units per 20 ms going down / through zero (a full reversal ~0.6 s)
 
-const int VISION_MAX_SPEED = 160;    // the camera can never command more than this (slider units, 0..255)
+const int VISION_MAX_SPEED = 255;    // the camera can never command more than this (slider units, 0..255)
 
 #define NUM_MOTORS 6
 
@@ -108,12 +108,12 @@ struct DcMotor {
 //  Index order everywhere (packets, arrays):  0=FL  1=FR  2=ML  3=MR  4=BL  5=BR
 DcMotor motors[NUM_MOTORS] = {
   // pinA pinB chA chB invert left
-  {  13,  18,  4,  5, false, true  },   // 0 front-left    (driver F, IN1/IN2)
+  {  13,  18,  4,  5, true, true  },   // 0 front-left    (driver F, IN1/IN2)
   {  19,  21,  6,  7, true,  false },   // 1 front-right   (driver F, IN3/IN4)  mirrored mounting -> inverted
-  {  27,  32,  8,  9, false, true  },   // 2 middle-left   (driver M, IN1/IN2)
+  {  27,  32,  8,  9, true , true  },   // 2 middle-left   (driver M, IN1/IN2)
   {  16,  17, 10, 11, true,  false },   // 3 middle-right  (driver M, IN3/IN4)  mirrored mounting -> inverted
-  {  22,  23, 12, 13, false, true  },   // 4 back-left     (driver B, IN1/IN2)
-  {   4,  33, 14, 15, true,  false },   // 5 back-right    (driver B, IN3/IN4)  mirrored mounting -> inverted
+  {  22,  23, 12, 13, true, true  },   // 4 back-left     (driver B, IN1/IN2)
+  {   4,  33, 14, 15, false,  false },   // 5 back-right    (driver B, IN3/IN4)  mirrored mounting -> inverted
 };
 
 // ---------- Latest values received from the page ----------
@@ -631,8 +631,11 @@ void updateDc() {
   } else if (visionOn) {
     // Camera control: left/right side speeds. No fresh packet -> stop (never keep driving blind)
     bool fresh = (millis() - lastVisionMs) < VISION_TIMEOUT_MS;
-    float l = fresh ? vis_left  : 0;
-    float r = fresh ? vis_right : 0;
+    // float l = fresh ? vis_left  : 0;
+    float l = fresh ? (vis_left == 0 ? -vis_right : vis_left ) : 0;
+    // float r = fresh ? vis_right : 0;
+    float r = fresh ? (vis_right == 0 ? -vis_left : vis_right): 0;
+
     for (int i = 0; i < NUM_MOTORS; i++) target[i] = motors[i].left ? l : r;
   } else {
     for (int i = 0; i < NUM_MOTORS; i++) target[i] = ctl_m[i];
