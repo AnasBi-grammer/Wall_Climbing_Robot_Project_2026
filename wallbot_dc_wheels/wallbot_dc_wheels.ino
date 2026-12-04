@@ -111,7 +111,7 @@ DcMotor motors[NUM_MOTORS] = {
   {  13,  18,  4,  5, true, true  },   // 0 front-left    (driver F, IN1/IN2)
   {  19,  21,  6,  7, true,  false },   // 1 front-right   (driver F, IN3/IN4)  mirrored mounting -> inverted
   {  27,  32,  8,  9, true , true  },   // 2 middle-left   (driver M, IN1/IN2)
-  {  16,  17, 10, 11, true,  false },   // 3 middle-right  (driver M, IN3/IN4)  mirrored mounting -> inverted
+  {  16,  17, 10, 11, false,  false },   // 3 middle-right  (driver M, IN3/IN4)  mirrored mounting -> inverted
   {  22,  23, 12, 13, true, true  },   // 4 back-left     (driver B, IN1/IN2)
   {   4,  33, 14, 15, false,  false },   // 5 back-right    (driver B, IN3/IN4)  mirrored mounting -> inverted
 };
