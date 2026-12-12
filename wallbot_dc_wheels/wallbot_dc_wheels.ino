@@ -81,7 +81,7 @@ const int ESC_MIN_US = 1000;         // full reverse
 const int ESC_NEUTRAL_US = 1500;     // zero throttle
 const int ESC_MAX_US = 2000;         // full throttle
 
-const float THROTTLE_LIMIT_PCT = 80.0;     // slider 100% = 30% of full ESC range. RAISE ONLY AFTER TESTING.
+const float THROTTLE_LIMIT_PCT = 80.0;     // slider 100% = 80% of full ESC range.
 const uint32_t ESC_ARM_HOLD_MS = 3000;     // hold zero throttle this long after boot so the ESCs arm
 const float RAMP_UP_PER_STEP   = 1.5;      // slider % per 20 ms going up  (~75 % per second)
 const float RAMP_DOWN_PER_STEP = 5.0;      // slider % per 20 ms going down

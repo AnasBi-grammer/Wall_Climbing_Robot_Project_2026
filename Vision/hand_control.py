@@ -30,7 +30,7 @@ ESP_URL      = "ws://192.168.4.1/ws"
 CAMERA_INDEX = 0
 MODEL_PATH   = os.path.join(os.path.dirname(os.path.abspath(__file__)), "hand_landmarker.task")
 
-FORWARD_SPEED = 255     # side speed when driving (0..255). The ESP caps it at VISION_MAX_SPEED (160)
+FORWARD_SPEED = 255     # side speed when driving (0..255). The ESP caps it at VISION_MAX_SPEED (255)
 INNER_SPEED   = 0       # speed of the inside side during a turn: 0 = stopped, negative = pivot turn
 
 TURN_ON_DEG   = 25.0    # lean more than this to start a turn
